@@ -2,6 +2,24 @@
 
 An AI-agent Skill that automates daily job screening and application on BOSS直聘 (zhipin.com), one of China's largest recruiting platforms — tailored to a personal job-seeking profile.
 
+> **⚠️ Read this first**
+>
+> **This Skill is written in Simplified Chinese (简体中文)** — you will need to read Chinese (or use translation) to edit it.
+>
+> **It is also deeply personalized.** It encodes one specific person's job-seeking profile: an MBA fresh graduate based in Shanghai, with 5 years of project-management experience, a salary floor of ¥6,000, specific city preferences, and personal constraints (English level, driver's license class, industry exclusions). **Do not expect it to work for you out of the box — treat it as a framework and customize it before use.**
+
+## Customization guide
+
+The Skill file (`boss-job-hunter-SKILL.md`) is organized into self-contained rule blocks. To adapt it for yourself, edit the following in order:
+
+1. **Job categories & city tiers** (Section 2 / 城市配额制) — replace the job-category list and the city quota table with your own target roles and preferred cities (city codes for zhipin.com are listed at the bottom of the file).
+2. **Your profile assumptions** — the Skill evaluates jobs against a resume profile it reads live from your own BOSS直聘 account, but several hard-coded personal facts are embedded: expected salary floor (薪资), English proficiency (语言要求分级处理), driver's license (驾照要求处理), degree & major priorities (JD 指定专业优先级), and work-style preferences (服务类岗位, 羽毛球/体育行业优先). Search for these block titles and rewrite them to match your own background.
+3. **Exclusion lists** (公司层面排除 / 岗位层面排除) — industry exclusions (insurance, real-estate agency, gray-area businesses), title-bait patterns, and labor-law red flags. These are largely reusable as-is, but review them against your own red lines.
+4. **Thresholds** — competitiveness-rank cutoffs (竞争力排名投递阈值), match-score tiers (匹配度评估), and company-verification cutoffs (registered capital, paid-in ratio, social-insurance headcount, company age in 企业资质分层). The shipped values were tuned through real test runs to balance scam-filtering vs. false positives; start with them, then adjust based on your own reports.
+5. **Daily cap & report format** (Sections 4–5) — the default cap is 50 applications/day with a Markdown report; adjust to your comfort level and the platform's risk-control sensitivity.
+
+The anti-scam verification pipeline (six-step company due diligence, reputation check, competitiveness gating) is profile-agnostic and can be kept unchanged.
+
 ## What it does
 
 Given a candidate's online resume, the Skill runs a fully automated daily pipeline:
